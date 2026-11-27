@@ -1,0 +1,17 @@
+body {
+    font-family: Verdana;
+    background-color: rgb(230, 133, 217);
+}
+p {
+    font-family: Verdana;
+    color:rgb(79, 40, 105)
+}
+h1 {
+    font-family: Verdana;
+    color: rgb(78, 7, 82);
+ }
+
+.snekers {
+    color:aqua;
+    margin-top: 20px;
+}
