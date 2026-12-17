@@ -1,13 +1,14 @@
 <?php
-// Haal de inloggegevens op uit config.php.
+
 require __DIR__ . '/config/config.php';
 
-// Maak een PDO-verbinding met de MySQL-database.
+
 $dsn = "mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4";
 $pdo = new PDO($dsn, $dbUser, $dbPass);
 
-// Haal de achtbanen op, van hoog naar laag.
-$sql = "SELECT  RollerCoaster
+
+$sql = "SELECT  Id
+               ,RollerCoaster
                ,AmusementPark
                ,Country
                ,TopSpeed
@@ -16,12 +17,12 @@ $sql = "SELECT  RollerCoaster
         FROM Rollercoaster
         ORDER BY Height DESC";
 
-// Voer de query uit en haal de records op als een array van objecten.
+
 $statement = $pdo->prepare($sql);
 $statement->execute();
 $result = $statement->fetchAll(PDO::FETCH_OBJ);
 
-// var_dump($result);
+
 ?>
 
 <!doctype html>
@@ -31,8 +32,9 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CRUD-Basics</title>
   <link rel="icon" type="image/x-icon" href="img/favicon (4).ico">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -55,6 +57,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
                 <th scope="col">Topsnelheid (km/u)</th>
                 <th scope="col">Hoogte (m)</th>
                 <th scope="col">Bouwjaar</th>
+                <th scope="col" class="text-center">Verwijder</th>
               </tr>
             </thead>
             <tbody>
@@ -66,8 +69,19 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
                   <td class="text-center"><?= htmlspecialchars($rollercoaster->TopSpeed) ?></td>
                   <td class="text-center"><?= htmlspecialchars($rollercoaster->Height) ?></td>
                   <td><?= htmlspecialchars($rollercoaster->YOFC) ?></td>
+                  <td class="text-center">
+                    <a href="delete.php?id=<?= (int) $rollercoaster->Id ?>"
+                       aria-label="Verwijder <?= htmlspecialchars($rollercoaster->RollerCoaster) ?>">
+                      <i class="bi bi-x-square text-danger" aria-hidden="true"></i>
+                    </a>
+                  </td>
                 </tr>
               <?php endforeach; ?>
+              <?php if (!$result): ?>
+                <tr>
+                  <td colspan="7" class="text-center">Er zijn geen achtbanen meer.</td>
+                </tr>
+              <?php endif; ?>
             </tbody>
           </table>
         </div>
@@ -75,7 +89,5 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>
